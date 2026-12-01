@@ -66,13 +66,13 @@ class DenyAccessReaction extends ContextReactionPluginBase {
       '#title' => $this->t('Deny access to node or media'),
       '#type' => 'checkbox',
       '#description' => $this->t("Check this box to return a 403 Access Denied response to the user. If you enter a proxy URL below, you should uncheck this box. Note: you should consider adding the \"User's Role\" condition to this Context to prevent administrators from being blocked from accessing content."),
-      '#default_value' => isset($config['deny_access']) ? $config['deny_access'] : FALSE,
+      '#default_value' => $config['deny_access'] ?? FALSE,
     ];
     $form['log_executed'] = [
       '#title' => $this->t('Log that this reaction was executed'),
       '#type' => 'checkbox',
       '#description' => $this->t('Check this box to log that this reaction was executed.'),
-      '#default_value' => isset($config['log_executed']) ? $config['log_executed'] : FALSE,
+      '#default_value' => $config['log_executed'] ?? FALSE,
     ];
     $form['proxy_prepend_url'] = [
       '#type' => 'textfield',

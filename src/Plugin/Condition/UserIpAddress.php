@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation;
  * @Condition(
  *   id = "user_ip_address",
  *   label = @Translation("User's IP address"),
- *   context = {
+ *   context_definitions = {
  *     "user" = @ContextDefinition("entity:user", label = @Translation("User"))
  *   }
  * )
@@ -127,6 +127,7 @@ class UserIpAddress extends ConditionPluginBase {
         }
       }
     }
+    return FALSE;
   }
 
 }
